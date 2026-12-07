@@ -1,0 +1,5 @@
+int x;
+int main(void) {
+ x = 3 + 4;
+ return x;
+}

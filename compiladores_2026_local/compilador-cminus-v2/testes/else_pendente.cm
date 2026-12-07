@@ -1,0 +1,4 @@
+void main(void)
+{ int a; int b; int x;
+  if (a) if (b) x = 1; else x = 2;
+}

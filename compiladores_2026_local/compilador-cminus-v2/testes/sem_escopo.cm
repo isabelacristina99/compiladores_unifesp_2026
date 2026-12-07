@@ -1,0 +1,6 @@
+int x;
+int f(int a) { int x; x = a; return x; }
+void main(void)
+{ x = f(3);
+  a = 1;
+}

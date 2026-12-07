@@ -1,0 +1,9 @@
+int v[10];
+void f(void) { }
+void main(void)
+{ int x;
+  x = f();
+  x = v + 1;
+  v = 3;
+  x = v[2] + f();
+}

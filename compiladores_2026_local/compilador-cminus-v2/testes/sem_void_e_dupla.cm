@@ -1,0 +1,6 @@
+int x;
+int x;
+void y;
+int f(void a) { return 1; }
+void main(void)
+{ int k; int k; }

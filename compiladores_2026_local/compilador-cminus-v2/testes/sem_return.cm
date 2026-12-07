@@ -1,0 +1,5 @@
+int f(int a) { return; }
+void g(void) { return 1; }
+int h(int a) { a = 1; }
+int k(int a) { if (a) return a; else return 0; }
+void main(void) { }

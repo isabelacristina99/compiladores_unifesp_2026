@@ -1,0 +1,15 @@
+int v[10];
+int soma(int a[], int n) { return a[0] + n; }
+void main(void)
+{ int x;
+  x = soma(v, 10);
+  x = soma(v);
+  x = soma(v, 1, 2);
+  x = soma(x, 10);
+  x = soma(v[1], 10);
+  x = soma(v, v);
+  output(v);
+  output(x, x);
+  x = input(x);
+  output(input());
+}

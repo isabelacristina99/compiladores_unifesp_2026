@@ -1,0 +1,1297 @@
+Gramática
+
+    0 $accept: programa $end
+
+    1 programa: declaracao_lista
+
+    2 declaracao_lista: declaracao_lista declaracao
+    3                 | declaracao
+
+    4 declaracao: var_declaracao
+    5           | fun_declaracao
+
+    6 id: ID
+
+    7 num: NUM
+
+    8 var_declaracao: tipo_especificador id SEMI
+    9               | tipo_especificador id LBRACKET num RBRACKET SEMI
+
+   10 tipo_especificador: INT
+   11                   | VOID
+
+   12 fun_declaracao: tipo_especificador id LPAREN params RPAREN composto_decl
+
+   13 params: param_lista
+   14       | VOID
+
+   15 param_lista: param_lista COMMA param
+   16            | param
+
+   17 param: tipo_especificador id
+   18      | tipo_especificador id LBRACKET RBRACKET
+
+   19 composto_decl: LBRACE local_declaracoes statement_lista RBRACE
+
+   20 local_declaracoes: local_declaracoes var_declaracao
+   21                  | ε
+
+   22 statement_lista: statement_lista statement
+   23                | ε
+
+   24 statement: expressao_decl
+   25          | composto_decl
+   26          | selecao_decl
+   27          | iteracao_decl
+   28          | retorno_decl
+
+   29 expressao_decl: expressao SEMI
+   30               | SEMI
+
+   31 selecao_decl: IF LPAREN expressao RPAREN statement
+   32             | IF LPAREN expressao RPAREN statement ELSE statement
+
+   33 iteracao_decl: WHILE LPAREN expressao RPAREN statement
+
+   34 retorno_decl: RETURN SEMI
+   35             | RETURN expressao SEMI
+
+   36 expressao: var ASSIGN expressao
+   37          | simples_expressao
+
+   38 var: id
+   39    | id LBRACKET expressao RBRACKET
+
+   40 simples_expressao: soma_expressao relacional soma_expressao
+   41                  | soma_expressao
+
+   42 relacional: LE
+   43           | LT
+   44           | GT
+   45           | GE
+   46           | EQ
+   47           | NE
+
+   48 soma_expressao: soma_expressao soma termo
+   49               | termo
+
+   50 soma: PLUS
+   51     | MINUS
+
+   52 termo: termo mult fator
+   53      | fator
+
+   54 mult: TIMES
+   55     | OVER
+
+   56 fator: LPAREN expressao RPAREN
+   57      | var
+   58      | ativacao
+   59      | num
+
+   60 ativacao: id LPAREN args RPAREN
+
+   61 args: arg_lista
+   62     | ε
+
+   63 arg_lista: arg_lista COMMA expressao
+   64          | expressao
+
+
+Terminais, com as regras onde eles aparecem
+
+    $end (0) 0
+    error (256)
+    ELSE (258) 32
+    IF (259) 31 32
+    INT (260) 10
+    RETURN (261) 34 35
+    VOID (262) 11 14
+    WHILE (263) 33
+    ID (264) 6
+    NUM (265) 7
+    PLUS (266) 50
+    MINUS (267) 51
+    TIMES (268) 54
+    OVER (269) 55
+    LT (270) 43
+    LE (271) 42
+    GT (272) 44
+    GE (273) 45
+    EQ (274) 46
+    NE (275) 47
+    ASSIGN (276) 36
+    SEMI (277) 8 9 29 30 34 35
+    COMMA (278) 15 63
+    LPAREN (279) 12 31 32 33 56 60
+    RPAREN (280) 12 31 32 33 56 60
+    LBRACKET (281) 9 18 39
+    RBRACKET (282) 9 18 39
+    LBRACE (283) 19
+    RBRACE (284) 19
+    LOWER_THAN_ELSE (285)
+
+
+Não terminais com as regras onde eles aparecem
+
+    $accept (31)
+        à esquerda: 0
+    programa (32)
+        à esquerda: 1
+        à direita: 0
+    declaracao_lista (33)
+        à esquerda: 2 3
+        à direita: 1 2
+    declaracao (34)
+        à esquerda: 4 5
+        à direita: 2 3
+    id (35)
+        à esquerda: 6
+        à direita: 8 9 12 17 18 38 39 60
+    num (36)
+        à esquerda: 7
+        à direita: 9 59
+    var_declaracao (37)
+        à esquerda: 8 9
+        à direita: 4 20
+    tipo_especificador (38)
+        à esquerda: 10 11
+        à direita: 8 9 12 17 18
+    fun_declaracao (39)
+        à esquerda: 12
+        à direita: 5
+    params (40)
+        à esquerda: 13 14
+        à direita: 12
+    param_lista (41)
+        à esquerda: 15 16
+        à direita: 13 15
+    param (42)
+        à esquerda: 17 18
+        à direita: 15 16
+    composto_decl (43)
+        à esquerda: 19
+        à direita: 12 25
+    local_declaracoes (44)
+        à esquerda: 20 21
+        à direita: 19 20
+    statement_lista (45)
+        à esquerda: 22 23
+        à direita: 19 22
+    statement (46)
+        à esquerda: 24 25 26 27 28
+        à direita: 22 31 32 33
+    expressao_decl (47)
+        à esquerda: 29 30
+        à direita: 24
+    selecao_decl (48)
+        à esquerda: 31 32
+        à direita: 26
+    iteracao_decl (49)
+        à esquerda: 33
+        à direita: 27
+    retorno_decl (50)
+        à esquerda: 34 35
+        à direita: 28
+    expressao (51)
+        à esquerda: 36 37
+        à direita: 29 31 32 33 35 36 39 56 63 64
+    var (52)
+        à esquerda: 38 39
+        à direita: 36 57
+    simples_expressao (53)
+        à esquerda: 40 41
+        à direita: 37
+    relacional (54)
+        à esquerda: 42 43 44 45 46 47
+        à direita: 40
+    soma_expressao (55)
+        à esquerda: 48 49
+        à direita: 40 41 48
+    soma (56)
+        à esquerda: 50 51
+        à direita: 48
+    termo (57)
+        à esquerda: 52 53
+        à direita: 48 49 52
+    mult (58)
+        à esquerda: 54 55
+        à direita: 52
+    fator (59)
+        à esquerda: 56 57 58 59
+        à direita: 52 53
+    ativacao (60)
+        à esquerda: 60
+        à direita: 58
+    args (61)
+        à esquerda: 61 62
+        à direita: 60
+    arg_lista (62)
+        à esquerda: 63 64
+        à direita: 61 63
+
+
+Estado 0
+
+    0 $accept: • programa $end
+
+    INT   deslocar, e ir ao estado 1
+    VOID  deslocar, e ir ao estado 2
+
+    programa            ir ao estado 3
+    declaracao_lista    ir ao estado 4
+    declaracao          ir ao estado 5
+    var_declaracao      ir ao estado 6
+    tipo_especificador  ir ao estado 7
+    fun_declaracao      ir ao estado 8
+
+
+Estado 1
+
+   10 tipo_especificador: INT •
+
+    $padrão  reduzir usando a regra 10 (tipo_especificador)
+
+
+Estado 2
+
+   11 tipo_especificador: VOID •
+
+    $padrão  reduzir usando a regra 11 (tipo_especificador)
+
+
+Estado 3
+
+    0 $accept: programa • $end
+
+    $end  deslocar, e ir ao estado 9
+
+
+Estado 4
+
+    1 programa: declaracao_lista •
+    2 declaracao_lista: declaracao_lista • declaracao
+
+    INT   deslocar, e ir ao estado 1
+    VOID  deslocar, e ir ao estado 2
+
+    $padrão  reduzir usando a regra 1 (programa)
+
+    declaracao          ir ao estado 10
+    var_declaracao      ir ao estado 6
+    tipo_especificador  ir ao estado 7
+    fun_declaracao      ir ao estado 8
+
+
+Estado 5
+
+    3 declaracao_lista: declaracao •
+
+    $padrão  reduzir usando a regra 3 (declaracao_lista)
+
+
+Estado 6
+
+    4 declaracao: var_declaracao •
+
+    $padrão  reduzir usando a regra 4 (declaracao)
+
+
+Estado 7
+
+    8 var_declaracao: tipo_especificador • id SEMI
+    9               | tipo_especificador • id LBRACKET num RBRACKET SEMI
+   12 fun_declaracao: tipo_especificador • id LPAREN params RPAREN composto_decl
+
+    ID  deslocar, e ir ao estado 11
+
+    id  ir ao estado 12
+
+
+Estado 8
+
+    5 declaracao: fun_declaracao •
+
+    $padrão  reduzir usando a regra 5 (declaracao)
+
+
+Estado 9
+
+    0 $accept: programa $end •
+
+    $padrão  aceitar
+
+
+Estado 10
+
+    2 declaracao_lista: declaracao_lista declaracao •
+
+    $padrão  reduzir usando a regra 2 (declaracao_lista)
+
+
+Estado 11
+
+    6 id: ID •
+
+    $padrão  reduzir usando a regra 6 (id)
+
+
+Estado 12
+
+    8 var_declaracao: tipo_especificador id • SEMI
+    9               | tipo_especificador id • LBRACKET num RBRACKET SEMI
+   12 fun_declaracao: tipo_especificador id • LPAREN params RPAREN composto_decl
+
+    SEMI      deslocar, e ir ao estado 13
+    LPAREN    deslocar, e ir ao estado 14
+    LBRACKET  deslocar, e ir ao estado 15
+
+
+Estado 13
+
+    8 var_declaracao: tipo_especificador id SEMI •
+
+    $padrão  reduzir usando a regra 8 (var_declaracao)
+
+
+Estado 14
+
+   12 fun_declaracao: tipo_especificador id LPAREN • params RPAREN composto_decl
+
+    INT   deslocar, e ir ao estado 1
+    VOID  deslocar, e ir ao estado 16
+
+    tipo_especificador  ir ao estado 17
+    params              ir ao estado 18
+    param_lista         ir ao estado 19
+    param               ir ao estado 20
+
+
+Estado 15
+
+    9 var_declaracao: tipo_especificador id LBRACKET • num RBRACKET SEMI
+
+    NUM  deslocar, e ir ao estado 21
+
+    num  ir ao estado 22
+
+
+Estado 16
+
+   11 tipo_especificador: VOID •
+   14 params: VOID •
+
+    RPAREN   reduzir usando a regra 14 (params)
+    $padrão  reduzir usando a regra 11 (tipo_especificador)
+
+
+Estado 17
+
+   17 param: tipo_especificador • id
+   18      | tipo_especificador • id LBRACKET RBRACKET
+
+    ID  deslocar, e ir ao estado 11
+
+    id  ir ao estado 23
+
+
+Estado 18
+
+   12 fun_declaracao: tipo_especificador id LPAREN params • RPAREN composto_decl
+
+    RPAREN  deslocar, e ir ao estado 24
+
+
+Estado 19
+
+   13 params: param_lista •
+   15 param_lista: param_lista • COMMA param
+
+    COMMA  deslocar, e ir ao estado 25
+
+    $padrão  reduzir usando a regra 13 (params)
+
+
+Estado 20
+
+   16 param_lista: param •
+
+    $padrão  reduzir usando a regra 16 (param_lista)
+
+
+Estado 21
+
+    7 num: NUM •
+
+    $padrão  reduzir usando a regra 7 (num)
+
+
+Estado 22
+
+    9 var_declaracao: tipo_especificador id LBRACKET num • RBRACKET SEMI
+
+    RBRACKET  deslocar, e ir ao estado 26
+
+
+Estado 23
+
+   17 param: tipo_especificador id •
+   18      | tipo_especificador id • LBRACKET RBRACKET
+
+    LBRACKET  deslocar, e ir ao estado 27
+
+    $padrão  reduzir usando a regra 17 (param)
+
+
+Estado 24
+
+   12 fun_declaracao: tipo_especificador id LPAREN params RPAREN • composto_decl
+
+    LBRACE  deslocar, e ir ao estado 28
+
+    composto_decl  ir ao estado 29
+
+
+Estado 25
+
+   15 param_lista: param_lista COMMA • param
+
+    INT   deslocar, e ir ao estado 1
+    VOID  deslocar, e ir ao estado 2
+
+    tipo_especificador  ir ao estado 17
+    param               ir ao estado 30
+
+
+Estado 26
+
+    9 var_declaracao: tipo_especificador id LBRACKET num RBRACKET • SEMI
+
+    SEMI  deslocar, e ir ao estado 31
+
+
+Estado 27
+
+   18 param: tipo_especificador id LBRACKET • RBRACKET
+
+    RBRACKET  deslocar, e ir ao estado 32
+
+
+Estado 28
+
+   19 composto_decl: LBRACE • local_declaracoes statement_lista RBRACE
+
+    $padrão  reduzir usando a regra 21 (local_declaracoes)
+
+    local_declaracoes  ir ao estado 33
+
+
+Estado 29
+
+   12 fun_declaracao: tipo_especificador id LPAREN params RPAREN composto_decl •
+
+    $padrão  reduzir usando a regra 12 (fun_declaracao)
+
+
+Estado 30
+
+   15 param_lista: param_lista COMMA param •
+
+    $padrão  reduzir usando a regra 15 (param_lista)
+
+
+Estado 31
+
+    9 var_declaracao: tipo_especificador id LBRACKET num RBRACKET SEMI •
+
+    $padrão  reduzir usando a regra 9 (var_declaracao)
+
+
+Estado 32
+
+   18 param: tipo_especificador id LBRACKET RBRACKET •
+
+    $padrão  reduzir usando a regra 18 (param)
+
+
+Estado 33
+
+   19 composto_decl: LBRACE local_declaracoes • statement_lista RBRACE
+   20 local_declaracoes: local_declaracoes • var_declaracao
+
+    INT   deslocar, e ir ao estado 1
+    VOID  deslocar, e ir ao estado 2
+
+    $padrão  reduzir usando a regra 23 (statement_lista)
+
+    var_declaracao      ir ao estado 34
+    tipo_especificador  ir ao estado 35
+    statement_lista     ir ao estado 36
+
+
+Estado 34
+
+   20 local_declaracoes: local_declaracoes var_declaracao •
+
+    $padrão  reduzir usando a regra 20 (local_declaracoes)
+
+
+Estado 35
+
+    8 var_declaracao: tipo_especificador • id SEMI
+    9               | tipo_especificador • id LBRACKET num RBRACKET SEMI
+
+    ID  deslocar, e ir ao estado 11
+
+    id  ir ao estado 37
+
+
+Estado 36
+
+   19 composto_decl: LBRACE local_declaracoes statement_lista • RBRACE
+   22 statement_lista: statement_lista • statement
+
+    IF      deslocar, e ir ao estado 38
+    RETURN  deslocar, e ir ao estado 39
+    WHILE   deslocar, e ir ao estado 40
+    ID      deslocar, e ir ao estado 11
+    NUM     deslocar, e ir ao estado 21
+    SEMI    deslocar, e ir ao estado 41
+    LPAREN  deslocar, e ir ao estado 42
+    LBRACE  deslocar, e ir ao estado 28
+    RBRACE  deslocar, e ir ao estado 43
+
+    id                 ir ao estado 44
+    num                ir ao estado 45
+    composto_decl      ir ao estado 46
+    statement          ir ao estado 47
+    expressao_decl     ir ao estado 48
+    selecao_decl       ir ao estado 49
+    iteracao_decl      ir ao estado 50
+    retorno_decl       ir ao estado 51
+    expressao          ir ao estado 52
+    var                ir ao estado 53
+    simples_expressao  ir ao estado 54
+    soma_expressao     ir ao estado 55
+    termo              ir ao estado 56
+    fator              ir ao estado 57
+    ativacao           ir ao estado 58
+
+
+Estado 37
+
+    8 var_declaracao: tipo_especificador id • SEMI
+    9               | tipo_especificador id • LBRACKET num RBRACKET SEMI
+
+    SEMI      deslocar, e ir ao estado 13
+    LBRACKET  deslocar, e ir ao estado 15
+
+
+Estado 38
+
+   31 selecao_decl: IF • LPAREN expressao RPAREN statement
+   32             | IF • LPAREN expressao RPAREN statement ELSE statement
+
+    LPAREN  deslocar, e ir ao estado 59
+
+
+Estado 39
+
+   34 retorno_decl: RETURN • SEMI
+   35             | RETURN • expressao SEMI
+
+    ID      deslocar, e ir ao estado 11
+    NUM     deslocar, e ir ao estado 21
+    SEMI    deslocar, e ir ao estado 60
+    LPAREN  deslocar, e ir ao estado 42
+
+    id                 ir ao estado 44
+    num                ir ao estado 45
+    expressao          ir ao estado 61
+    var                ir ao estado 53
+    simples_expressao  ir ao estado 54
+    soma_expressao     ir ao estado 55
+    termo              ir ao estado 56
+    fator              ir ao estado 57
+    ativacao           ir ao estado 58
+
+
+Estado 40
+
+   33 iteracao_decl: WHILE • LPAREN expressao RPAREN statement
+
+    LPAREN  deslocar, e ir ao estado 62
+
+
+Estado 41
+
+   30 expressao_decl: SEMI •
+
+    $padrão  reduzir usando a regra 30 (expressao_decl)
+
+
+Estado 42
+
+   56 fator: LPAREN • expressao RPAREN
+
+    ID      deslocar, e ir ao estado 11
+    NUM     deslocar, e ir ao estado 21
+    LPAREN  deslocar, e ir ao estado 42
+
+    id                 ir ao estado 44
+    num                ir ao estado 45
+    expressao          ir ao estado 63
+    var                ir ao estado 53
+    simples_expressao  ir ao estado 54
+    soma_expressao     ir ao estado 55
+    termo              ir ao estado 56
+    fator              ir ao estado 57
+    ativacao           ir ao estado 58
+
+
+Estado 43
+
+   19 composto_decl: LBRACE local_declaracoes statement_lista RBRACE •
+
+    $padrão  reduzir usando a regra 19 (composto_decl)
+
+
+Estado 44
+
+   38 var: id •
+   39    | id • LBRACKET expressao RBRACKET
+   60 ativacao: id • LPAREN args RPAREN
+
+    LPAREN    deslocar, e ir ao estado 64
+    LBRACKET  deslocar, e ir ao estado 65
+
+    $padrão  reduzir usando a regra 38 (var)
+
+
+Estado 45
+
+   59 fator: num •
+
+    $padrão  reduzir usando a regra 59 (fator)
+
+
+Estado 46
+
+   25 statement: composto_decl •
+
+    $padrão  reduzir usando a regra 25 (statement)
+
+
+Estado 47
+
+   22 statement_lista: statement_lista statement •
+
+    $padrão  reduzir usando a regra 22 (statement_lista)
+
+
+Estado 48
+
+   24 statement: expressao_decl •
+
+    $padrão  reduzir usando a regra 24 (statement)
+
+
+Estado 49
+
+   26 statement: selecao_decl •
+
+    $padrão  reduzir usando a regra 26 (statement)
+
+
+Estado 50
+
+   27 statement: iteracao_decl •
+
+    $padrão  reduzir usando a regra 27 (statement)
+
+
+Estado 51
+
+   28 statement: retorno_decl •
+
+    $padrão  reduzir usando a regra 28 (statement)
+
+
+Estado 52
+
+   29 expressao_decl: expressao • SEMI
+
+    SEMI  deslocar, e ir ao estado 66
+
+
+Estado 53
+
+   36 expressao: var • ASSIGN expressao
+   57 fator: var •
+
+    ASSIGN  deslocar, e ir ao estado 67
+
+    $padrão  reduzir usando a regra 57 (fator)
+
+
+Estado 54
+
+   37 expressao: simples_expressao •
+
+    $padrão  reduzir usando a regra 37 (expressao)
+
+
+Estado 55
+
+   40 simples_expressao: soma_expressao • relacional soma_expressao
+   41                  | soma_expressao •
+   48 soma_expressao: soma_expressao • soma termo
+
+    PLUS   deslocar, e ir ao estado 68
+    MINUS  deslocar, e ir ao estado 69
+    LT     deslocar, e ir ao estado 70
+    LE     deslocar, e ir ao estado 71
+    GT     deslocar, e ir ao estado 72
+    GE     deslocar, e ir ao estado 73
+    EQ     deslocar, e ir ao estado 74
+    NE     deslocar, e ir ao estado 75
+
+    $padrão  reduzir usando a regra 41 (simples_expressao)
+
+    relacional  ir ao estado 76
+    soma        ir ao estado 77
+
+
+Estado 56
+
+   49 soma_expressao: termo •
+   52 termo: termo • mult fator
+
+    TIMES  deslocar, e ir ao estado 78
+    OVER   deslocar, e ir ao estado 79
+
+    $padrão  reduzir usando a regra 49 (soma_expressao)
+
+    mult  ir ao estado 80
+
+
+Estado 57
+
+   53 termo: fator •
+
+    $padrão  reduzir usando a regra 53 (termo)
+
+
+Estado 58
+
+   58 fator: ativacao •
+
+    $padrão  reduzir usando a regra 58 (fator)
+
+
+Estado 59
+
+   31 selecao_decl: IF LPAREN • expressao RPAREN statement
+   32             | IF LPAREN • expressao RPAREN statement ELSE statement
+
+    ID      deslocar, e ir ao estado 11
+    NUM     deslocar, e ir ao estado 21
+    LPAREN  deslocar, e ir ao estado 42
+
+    id                 ir ao estado 44
+    num                ir ao estado 45
+    expressao          ir ao estado 81
+    var                ir ao estado 53
+    simples_expressao  ir ao estado 54
+    soma_expressao     ir ao estado 55
+    termo              ir ao estado 56
+    fator              ir ao estado 57
+    ativacao           ir ao estado 58
+
+
+Estado 60
+
+   34 retorno_decl: RETURN SEMI •
+
+    $padrão  reduzir usando a regra 34 (retorno_decl)
+
+
+Estado 61
+
+   35 retorno_decl: RETURN expressao • SEMI
+
+    SEMI  deslocar, e ir ao estado 82
+
+
+Estado 62
+
+   33 iteracao_decl: WHILE LPAREN • expressao RPAREN statement
+
+    ID      deslocar, e ir ao estado 11
+    NUM     deslocar, e ir ao estado 21
+    LPAREN  deslocar, e ir ao estado 42
+
+    id                 ir ao estado 44
+    num                ir ao estado 45
+    expressao          ir ao estado 83
+    var                ir ao estado 53
+    simples_expressao  ir ao estado 54
+    soma_expressao     ir ao estado 55
+    termo              ir ao estado 56
+    fator              ir ao estado 57
+    ativacao           ir ao estado 58
+
+
+Estado 63
+
+   56 fator: LPAREN expressao • RPAREN
+
+    RPAREN  deslocar, e ir ao estado 84
+
+
+Estado 64
+
+   60 ativacao: id LPAREN • args RPAREN
+
+    ID      deslocar, e ir ao estado 11
+    NUM     deslocar, e ir ao estado 21
+    LPAREN  deslocar, e ir ao estado 42
+
+    $padrão  reduzir usando a regra 62 (args)
+
+    id                 ir ao estado 44
+    num                ir ao estado 45
+    expressao          ir ao estado 85
+    var                ir ao estado 53
+    simples_expressao  ir ao estado 54
+    soma_expressao     ir ao estado 55
+    termo              ir ao estado 56
+    fator              ir ao estado 57
+    ativacao           ir ao estado 58
+    args               ir ao estado 86
+    arg_lista          ir ao estado 87
+
+
+Estado 65
+
+   39 var: id LBRACKET • expressao RBRACKET
+
+    ID      deslocar, e ir ao estado 11
+    NUM     deslocar, e ir ao estado 21
+    LPAREN  deslocar, e ir ao estado 42
+
+    id                 ir ao estado 44
+    num                ir ao estado 45
+    expressao          ir ao estado 88
+    var                ir ao estado 53
+    simples_expressao  ir ao estado 54
+    soma_expressao     ir ao estado 55
+    termo              ir ao estado 56
+    fator              ir ao estado 57
+    ativacao           ir ao estado 58
+
+
+Estado 66
+
+   29 expressao_decl: expressao SEMI •
+
+    $padrão  reduzir usando a regra 29 (expressao_decl)
+
+
+Estado 67
+
+   36 expressao: var ASSIGN • expressao
+
+    ID      deslocar, e ir ao estado 11
+    NUM     deslocar, e ir ao estado 21
+    LPAREN  deslocar, e ir ao estado 42
+
+    id                 ir ao estado 44
+    num                ir ao estado 45
+    expressao          ir ao estado 89
+    var                ir ao estado 53
+    simples_expressao  ir ao estado 54
+    soma_expressao     ir ao estado 55
+    termo              ir ao estado 56
+    fator              ir ao estado 57
+    ativacao           ir ao estado 58
+
+
+Estado 68
+
+   50 soma: PLUS •
+
+    $padrão  reduzir usando a regra 50 (soma)
+
+
+Estado 69
+
+   51 soma: MINUS •
+
+    $padrão  reduzir usando a regra 51 (soma)
+
+
+Estado 70
+
+   43 relacional: LT •
+
+    $padrão  reduzir usando a regra 43 (relacional)
+
+
+Estado 71
+
+   42 relacional: LE •
+
+    $padrão  reduzir usando a regra 42 (relacional)
+
+
+Estado 72
+
+   44 relacional: GT •
+
+    $padrão  reduzir usando a regra 44 (relacional)
+
+
+Estado 73
+
+   45 relacional: GE •
+
+    $padrão  reduzir usando a regra 45 (relacional)
+
+
+Estado 74
+
+   46 relacional: EQ •
+
+    $padrão  reduzir usando a regra 46 (relacional)
+
+
+Estado 75
+
+   47 relacional: NE •
+
+    $padrão  reduzir usando a regra 47 (relacional)
+
+
+Estado 76
+
+   40 simples_expressao: soma_expressao relacional • soma_expressao
+
+    ID      deslocar, e ir ao estado 11
+    NUM     deslocar, e ir ao estado 21
+    LPAREN  deslocar, e ir ao estado 42
+
+    id              ir ao estado 44
+    num             ir ao estado 45
+    var             ir ao estado 90
+    soma_expressao  ir ao estado 91
+    termo           ir ao estado 56
+    fator           ir ao estado 57
+    ativacao        ir ao estado 58
+
+
+Estado 77
+
+   48 soma_expressao: soma_expressao soma • termo
+
+    ID      deslocar, e ir ao estado 11
+    NUM     deslocar, e ir ao estado 21
+    LPAREN  deslocar, e ir ao estado 42
+
+    id        ir ao estado 44
+    num       ir ao estado 45
+    var       ir ao estado 90
+    termo     ir ao estado 92
+    fator     ir ao estado 57
+    ativacao  ir ao estado 58
+
+
+Estado 78
+
+   54 mult: TIMES •
+
+    $padrão  reduzir usando a regra 54 (mult)
+
+
+Estado 79
+
+   55 mult: OVER •
+
+    $padrão  reduzir usando a regra 55 (mult)
+
+
+Estado 80
+
+   52 termo: termo mult • fator
+
+    ID      deslocar, e ir ao estado 11
+    NUM     deslocar, e ir ao estado 21
+    LPAREN  deslocar, e ir ao estado 42
+
+    id        ir ao estado 44
+    num       ir ao estado 45
+    var       ir ao estado 90
+    fator     ir ao estado 93
+    ativacao  ir ao estado 58
+
+
+Estado 81
+
+   31 selecao_decl: IF LPAREN expressao • RPAREN statement
+   32             | IF LPAREN expressao • RPAREN statement ELSE statement
+
+    RPAREN  deslocar, e ir ao estado 94
+
+
+Estado 82
+
+   35 retorno_decl: RETURN expressao SEMI •
+
+    $padrão  reduzir usando a regra 35 (retorno_decl)
+
+
+Estado 83
+
+   33 iteracao_decl: WHILE LPAREN expressao • RPAREN statement
+
+    RPAREN  deslocar, e ir ao estado 95
+
+
+Estado 84
+
+   56 fator: LPAREN expressao RPAREN •
+
+    $padrão  reduzir usando a regra 56 (fator)
+
+
+Estado 85
+
+   64 arg_lista: expressao •
+
+    $padrão  reduzir usando a regra 64 (arg_lista)
+
+
+Estado 86
+
+   60 ativacao: id LPAREN args • RPAREN
+
+    RPAREN  deslocar, e ir ao estado 96
+
+
+Estado 87
+
+   61 args: arg_lista •
+   63 arg_lista: arg_lista • COMMA expressao
+
+    COMMA  deslocar, e ir ao estado 97
+
+    $padrão  reduzir usando a regra 61 (args)
+
+
+Estado 88
+
+   39 var: id LBRACKET expressao • RBRACKET
+
+    RBRACKET  deslocar, e ir ao estado 98
+
+
+Estado 89
+
+   36 expressao: var ASSIGN expressao •
+
+    $padrão  reduzir usando a regra 36 (expressao)
+
+
+Estado 90
+
+   57 fator: var •
+
+    $padrão  reduzir usando a regra 57 (fator)
+
+
+Estado 91
+
+   40 simples_expressao: soma_expressao relacional soma_expressao •
+   48 soma_expressao: soma_expressao • soma termo
+
+    PLUS   deslocar, e ir ao estado 68
+    MINUS  deslocar, e ir ao estado 69
+
+    $padrão  reduzir usando a regra 40 (simples_expressao)
+
+    soma  ir ao estado 77
+
+
+Estado 92
+
+   48 soma_expressao: soma_expressao soma termo •
+   52 termo: termo • mult fator
+
+    TIMES  deslocar, e ir ao estado 78
+    OVER   deslocar, e ir ao estado 79
+
+    $padrão  reduzir usando a regra 48 (soma_expressao)
+
+    mult  ir ao estado 80
+
+
+Estado 93
+
+   52 termo: termo mult fator •
+
+    $padrão  reduzir usando a regra 52 (termo)
+
+
+Estado 94
+
+   31 selecao_decl: IF LPAREN expressao RPAREN • statement
+   32             | IF LPAREN expressao RPAREN • statement ELSE statement
+
+    IF      deslocar, e ir ao estado 38
+    RETURN  deslocar, e ir ao estado 39
+    WHILE   deslocar, e ir ao estado 40
+    ID      deslocar, e ir ao estado 11
+    NUM     deslocar, e ir ao estado 21
+    SEMI    deslocar, e ir ao estado 41
+    LPAREN  deslocar, e ir ao estado 42
+    LBRACE  deslocar, e ir ao estado 28
+
+    id                 ir ao estado 44
+    num                ir ao estado 45
+    composto_decl      ir ao estado 46
+    statement          ir ao estado 99
+    expressao_decl     ir ao estado 48
+    selecao_decl       ir ao estado 49
+    iteracao_decl      ir ao estado 50
+    retorno_decl       ir ao estado 51
+    expressao          ir ao estado 52
+    var                ir ao estado 53
+    simples_expressao  ir ao estado 54
+    soma_expressao     ir ao estado 55
+    termo              ir ao estado 56
+    fator              ir ao estado 57
+    ativacao           ir ao estado 58
+
+
+Estado 95
+
+   33 iteracao_decl: WHILE LPAREN expressao RPAREN • statement
+
+    IF      deslocar, e ir ao estado 38
+    RETURN  deslocar, e ir ao estado 39
+    WHILE   deslocar, e ir ao estado 40
+    ID      deslocar, e ir ao estado 11
+    NUM     deslocar, e ir ao estado 21
+    SEMI    deslocar, e ir ao estado 41
+    LPAREN  deslocar, e ir ao estado 42
+    LBRACE  deslocar, e ir ao estado 28
+
+    id                 ir ao estado 44
+    num                ir ao estado 45
+    composto_decl      ir ao estado 46
+    statement          ir ao estado 100
+    expressao_decl     ir ao estado 48
+    selecao_decl       ir ao estado 49
+    iteracao_decl      ir ao estado 50
+    retorno_decl       ir ao estado 51
+    expressao          ir ao estado 52
+    var                ir ao estado 53
+    simples_expressao  ir ao estado 54
+    soma_expressao     ir ao estado 55
+    termo              ir ao estado 56
+    fator              ir ao estado 57
+    ativacao           ir ao estado 58
+
+
+Estado 96
+
+   60 ativacao: id LPAREN args RPAREN •
+
+    $padrão  reduzir usando a regra 60 (ativacao)
+
+
+Estado 97
+
+   63 arg_lista: arg_lista COMMA • expressao
+
+    ID      deslocar, e ir ao estado 11
+    NUM     deslocar, e ir ao estado 21
+    LPAREN  deslocar, e ir ao estado 42
+
+    id                 ir ao estado 44
+    num                ir ao estado 45
+    expressao          ir ao estado 101
+    var                ir ao estado 53
+    simples_expressao  ir ao estado 54
+    soma_expressao     ir ao estado 55
+    termo              ir ao estado 56
+    fator              ir ao estado 57
+    ativacao           ir ao estado 58
+
+
+Estado 98
+
+   39 var: id LBRACKET expressao RBRACKET •
+
+    $padrão  reduzir usando a regra 39 (var)
+
+
+Estado 99
+
+   31 selecao_decl: IF LPAREN expressao RPAREN statement •
+   32             | IF LPAREN expressao RPAREN statement • ELSE statement
+
+    ELSE  deslocar, e ir ao estado 102
+
+    $padrão  reduzir usando a regra 31 (selecao_decl)
+
+
+Estado 100
+
+   33 iteracao_decl: WHILE LPAREN expressao RPAREN statement •
+
+    $padrão  reduzir usando a regra 33 (iteracao_decl)
+
+
+Estado 101
+
+   63 arg_lista: arg_lista COMMA expressao •
+
+    $padrão  reduzir usando a regra 63 (arg_lista)
+
+
+Estado 102
+
+   32 selecao_decl: IF LPAREN expressao RPAREN statement ELSE • statement
+
+    IF      deslocar, e ir ao estado 38
+    RETURN  deslocar, e ir ao estado 39
+    WHILE   deslocar, e ir ao estado 40
+    ID      deslocar, e ir ao estado 11
+    NUM     deslocar, e ir ao estado 21
+    SEMI    deslocar, e ir ao estado 41
+    LPAREN  deslocar, e ir ao estado 42
+    LBRACE  deslocar, e ir ao estado 28
+
+    id                 ir ao estado 44
+    num                ir ao estado 45
+    composto_decl      ir ao estado 46
+    statement          ir ao estado 103
+    expressao_decl     ir ao estado 48
+    selecao_decl       ir ao estado 49
+    iteracao_decl      ir ao estado 50
+    retorno_decl       ir ao estado 51
+    expressao          ir ao estado 52
+    var                ir ao estado 53
+    simples_expressao  ir ao estado 54
+    soma_expressao     ir ao estado 55
+    termo              ir ao estado 56
+    fator              ir ao estado 57
+    ativacao           ir ao estado 58
+
+
+Estado 103
+
+   32 selecao_decl: IF LPAREN expressao RPAREN statement ELSE statement •
+
+    $padrão  reduzir usando a regra 32 (selecao_decl)
